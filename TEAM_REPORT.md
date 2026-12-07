@@ -1,7 +1,6 @@
 # Team Report — Project 2: Walmart Store Sales Forecasting
 
-**Course:** STAT 542 — Statistical Learning, Fall 2022  
-**Team:** Mohammad Hassanpour (mh57), Jason Young (jasony6), Unnati Narang (unnati)
+**Team:** Mohammad Hassanpour, Jason Young, Unnati Narang (Fall 2022)
 
 ---
 

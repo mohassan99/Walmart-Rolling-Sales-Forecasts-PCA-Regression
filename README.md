@@ -1,6 +1,6 @@
 # Walmart Store Sales Forecasting with SVD/PCA Regression
 
-**Team:** Mohammad Hassanpour ([@mohassan99](https://github.com/mohassan99)) · Jason Young (jasony6) · Unnati Narang (unnati)
+**Team:** Mohammad Hassanpour ([@mohassan99](https://github.com/mohassan99)) · Jason Young · Unnati Narang
 
 ---
 
@@ -14,7 +14,7 @@ This project forecasts weekly sales for 45 Walmart stores across 99 departments 
 
 ## Method Summary
 
-1. **Date-aligned training windows** — For each fold, the training set is filtered to the same weeks-of-year as the test set (e.g., training on weeks 7–14 of the prior year to predict weeks 7–14 of the current year).
+1. **Seasonal predictors** — Each fold is trained on all sales history available so far, with week-of-year (52 levels) and year as dummy-coded predictors, so the model learns each store-department's seasonal pattern.
 2. **SVD preprocessing** — Each department's training matrix (stores × weeks) is decomposed via Singular Value Decomposition. Only the 8 largest singular values are retained, suppressing store-specific noise while preserving cross-store demand signal.
 3. **Per-(Store, Dept) regression** — A separate OLS model is fit for each store-department pair using week and year as dummy-coded predictors. Coefficients are estimated with `lm.fit()` for speed.
 4. **Rolling update** — After each fold is predicted, that fold's actuals are appended to the training set before predicting the next fold.
@@ -47,7 +47,7 @@ Fold 5 is the worst-performing fold due to a calendar boundary issue; a 1/7-day 
 
 ## Data
 
-Data provided by the course (not included in this repo). Required files to run `evalAndMyMainSVD.R`:
+Data not included in this repo. Required files to run `evalAndMyMainSVD.R`:
 
 - `train_ini.csv` — initial training data (Feb 2010–Feb 2011)
 - `test.csv` — test set with Store/Dept/Date entries for all folds
@@ -59,6 +59,6 @@ Data provided by the course (not included in this repo). Required files to run `
 
 | Project | Repo |
 |---------|------|
-| P1 — Ames Housing Regression | [Housing-Price-Prediction-XGBoost-GLMNet](https://github.com/mohassan99/Housing-Price-Prediction-XGBoost-GLMNet) |
-| P3 — IMDB Sentiment Analysis | [Sentiment-Analysis](https://github.com/mohassan99/Sentiment-Analysis) |
-| P4 — Movie Recommender System | [Movie-Recommender---Collaborative-Filtering](https://github.com/mohassan99/Movie-Recommender---Collaborative-Filtering) |
+| Ames Housing Regression | [Housing-Price-Prediction-XGBoost-GLMNet](https://github.com/mohassan99/Housing-Price-Prediction-XGBoost-GLMNet) |
+| IMDB Sentiment Analysis | [Sentiment-Analysis](https://github.com/mohassan99/Sentiment-Analysis) |
+| Movie Recommender System | [Movie-Recommender---Collaborative-Filtering](https://github.com/mohassan99/Movie-Recommender---Collaborative-Filtering) |
