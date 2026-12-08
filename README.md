@@ -41,6 +41,8 @@ Evaluation metric: **Weighted Mean Absolute Error (WMAE)**, where holiday weeks 
 |------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|------|
 | WMAE | 1941.58 | 1363.46 | 1382.50 | 1527.28 | 2056.66 | 1635.78 | 1682.75 | 1399.60 | 1418.08 | 1426.26 | **1583.40** |
 
+The 1583.40 figure is the team's submitted result. The code in this repo, re-run on the course data on 2026-12-07, gives a mean WMAE of 1585.23; the small gap is from a fix to the department loop in the SVD step (each department is now reduced and stacked separately, and only the weekly sales columns go into the SVD).
+
 Fold 5 is the worst-performing fold due to a calendar boundary issue; a 1/7-day shift adjustment on week 51 was applied to partially mitigate it.
 
 ---
