@@ -1,3 +1,6 @@
+library(lubridate)
+library(tidyverse)
+
 preprocess.svd <- function(train, n.comp){
   # Replaces the training data with a rank-reduced approximation of itself.
   # This is for noise reduction. The intuition is that characteristics
@@ -13,9 +16,13 @@ preprocess.svd <- function(train, n.comp){
   # returns:
   #  the rank-reduced approximation of the training data
   if(nrow(train) > n.comp){
-    z <- svd(train[, 3:ncol(train)], nu=n.comp, nv=n.comp)  # weekly sales only, not Store or Dept
-    s <- diag(z$d[1:n.comp])
-    train[, 3:ncol(train)] <- z$u %*% s %*% t(z$v)
+    # weekly sales only, not Store or Dept
+    X <- as.matrix(train[, 3:ncol(train)])
+    # subtract each store's mean weekly sales, take the SVD, then add the means back
+    store.mean <- rowMeans(X)
+    z <- svd(X - store.mean)
+    X.bar <- z$u[, 1:n.comp] %*% diag(z$d[1:n.comp]) %*% t(z$v[, 1:n.comp]) + store.mean
+    train[, 3:ncol(train)] <- X.bar
   }
   return(train)
 }
