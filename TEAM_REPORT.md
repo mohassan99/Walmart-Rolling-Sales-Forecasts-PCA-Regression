@@ -2,7 +2,7 @@
 
 **Team:** Mohammad Hassanpour, Jason Young, Unnati Narang (Fall 2022)
 
-> **Note on this repo's code:** This is the team's report as written. Two method descriptions below (restricting each fold's training data to the same weeks of the year, and centering each week before the SVD) are not what the code in this repo does. `mymain.R` trains on all sales history so far with week-of-year and year dummy variables, and applies the SVD to the raw store-by-week sales without centering. The README describes the code as it is.
+> **Note on this repo's code:** This is the team's report as written. Two method descriptions below differ from the code that produced the results. (1) `mymain.R` trains on all sales history so far, with week-of-year and year dummy variables, not only on the same weeks of the prior year. (2) Before the SVD, the code subtracts each store's mean weekly sales (row mean), not each week's mean across stores. The README describes the code as it is.
 
 ---
 
